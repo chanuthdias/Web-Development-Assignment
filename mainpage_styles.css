@@ -89,3 +89,44 @@ body {
         'GRAD' 0,
         'opsz' 24;
 }
+
+/* Slider Styles */
+.slider-container {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.slider {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slider img {
+    width: 1920px;
+    height: 400px;
+    display: block;
+}
+
+/* Dots navigation */
+.slider-dots {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+}
+
+.slider-dots span {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    margin: 0 5px;
+    background-color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.slider-dots .active {
+    background-color: #007bff;
+}

@@ -29,35 +29,47 @@
                 <span class="material-symbols-outlined">shopping_cart</span>
                 <span>0</span>
             </div>
-            <div class="dropdown" title="Menu">
+
+            <!-- <div class="dropdown" title="Menu">
                 <span class="material-symbols-outlined">expand_more</span>
+            </div> -->
+
+            <div title="User">
+                <span class="material-symbols-outlined">account_circle</span>
             </div>
         </div>
     </div>
 
-    <body>
+    <div class="topnav" id="myTopnav">
+        <a href="#home">Home</a>
+        <a href="#contact">Contact</a>
+        <a href="#about">About</a>
+        <a href="javascript:void(0);" class="icon" onclick="myFunction()">
+        <i class="fa fa-bars"></i>
+        </a>
+    </div>
 
     <!-- Image Slider -->
 
     <div class="slideshow-container">
 
-    <div class="mySlides fade">
-    <div class="numbertext">1 / 3</div>
-    <img src="images/images.jpg" style="width:100%">
-    <div class="text">Caption Text</div>
-    </div>
+        <div class="mySlides fade">
+            <div class="numbertext">1 / 3</div>
+            <img src="images/images1.jpg" style="width:100%">
+            <div class="text">Caption One</div>
+        </div>
 
-    <div class="mySlides fade">
-    <div class="numbertext">2 / 3</div>
-    <img src="images/images2.jpg" style="width:100%">
-    <div class="text">Caption Two</div>
-    </div>
+        <div class="mySlides fade">
+            <div class="numbertext">2 / 3</div>
+            <img src="images/images2.jpg" style="width:100%">
+            <div class="text">Caption Two</div>
+        </div>
 
-    <div class="mySlides fade">
-    <div class="numbertext">3 / 3</div>
-    <img src="images/images3.jpg" style="width:100%">
-    <div class="text">Caption Three</div>
-    </div>
+        <div class="mySlides fade">
+            <div class="numbertext">3 / 3</div>
+            <img src="images/images3.jpg" style="width:100%">
+            <div class="text">Caption Three</div>
+        </div>
 
     </div>
     <br>
@@ -68,6 +80,6 @@
     <span class="dot"></span> 
     </div>
 
-    <script src="function.js"></script> <!-- Link to external JavaScript file -->
+    <script src="function.js"></script>
 </body>
 </html>

@@ -1,24 +1,19 @@
-let currentSlide = 0;
-const slides = document.querySelectorAll('.slider img');
-const dots = document.querySelectorAll('.slider-dots span');
+let slideIndex = 0;
+showSlides();
 
-function updateSlider() {
-    const slider = document.querySelector('.slider');
-    slider.style.transform = `translateX(-${currentSlide * 100}%)`;
-    dots.forEach(dot => dot.classList.remove('active'));
-    dots[currentSlide].classList.add('active');
+function showSlides() {
+  let i;
+  let slides = document.getElementsByClassName("mySlides");
+  let dots = document.getElementsByClassName("dot");
+  for (i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";  
+  }
+  slideIndex++;
+  if (slideIndex > slides.length) {slideIndex = 1}    
+  for (i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active", "");
+  }
+  slides[slideIndex-1].style.display = "block";  
+  dots[slideIndex-1].className += " active";
+  setTimeout(showSlides, 2000); // Change image every 2 seconds
 }
-
-// Click on a dot to navigate to the corresponding slide
-dots.forEach((dot, index) => {
-    dot.addEventListener('click', () => {
-        currentSlide = index;
-        updateSlider();
-    });
-});
-
-// Auto slide every 3 seconds
-setInterval(() => {
-    currentSlide = (currentSlide + 1) % slides.length;
-    updateSlider();
-}, 3000);

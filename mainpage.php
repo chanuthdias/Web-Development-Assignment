@@ -38,17 +38,34 @@
     <body>
 
     <!-- Image Slider -->
-    <div class="slider-container">
-        <div class="slider">
-            <img src="images/images.jpg" alt="Slide 1">
-            <img src="images/images2.jpg" alt="Slide 2">
-            <img src="images/images3.jpg" alt="Slide 3">
-        </div>
-        <div class="slider-dots">
-            <span class="active"></span>
-            <span></span>
-            <span></span>
-        </div>
+
+    <div class="slideshow-container">
+
+    <div class="mySlides fade">
+    <div class="numbertext">1 / 3</div>
+    <img src="images/images.jpg" style="width:100%">
+    <div class="text">Caption Text</div>
+    </div>
+
+    <div class="mySlides fade">
+    <div class="numbertext">2 / 3</div>
+    <img src="images/images2.jpg" style="width:100%">
+    <div class="text">Caption Two</div>
+    </div>
+
+    <div class="mySlides fade">
+    <div class="numbertext">3 / 3</div>
+    <img src="images/images3.jpg" style="width:100%">
+    <div class="text">Caption Three</div>
+    </div>
+
+    </div>
+    <br>
+
+    <div style="text-align:center">
+    <span class="dot"></span> 
+    <span class="dot"></span> 
+    <span class="dot"></span> 
     </div>
 
     <script src="function.js"></script> <!-- Link to external JavaScript file -->

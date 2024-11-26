@@ -1,3 +1,15 @@
+<?php
+    include 'dbconf.php'; // Include database connection configuration
+
+    // Fetch book data from the database
+    $sql = "SELECT title, price, book_cover FROM books";
+    $result = mysqli_query($conn, $sql);
+
+    if (!$result) {
+        die("Error fetching books: " . mysqli_error($conn));
+    }
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -41,11 +53,10 @@
     </div>
 
     <div class="topnav" id="myTopnav">
-        <a href="#home">Home</a>
-        <a href="#contact">Contact</a>
-        <a href="#about">About</a>
-        <a href="javascript:void(0);" class="icon" onclick="myFunction()">
-        <i class="fa fa-bars"></i>
+        <a href="mainpage.php">Home</a>
+        <a href="addbook.php">Add a Book</a>
+        <a href="contact.php">Contact</a>
+        <a href="about.php">About</a>
         </a>
     </div>
 
@@ -54,19 +65,16 @@
     <div class="slideshow-container">
 
         <div class="mySlides fade">
-            <div class="numbertext">1 / 3</div>
             <img src="images/images1.jpg" style="width:100%">
             <div class="text">Caption One</div>
         </div>
 
         <div class="mySlides fade">
-            <div class="numbertext">2 / 3</div>
             <img src="images/images2.jpg" style="width:100%">
             <div class="text">Caption Two</div>
         </div>
 
         <div class="mySlides fade">
-            <div class="numbertext">3 / 3</div>
             <img src="images/images3.jpg" style="width:100%">
             <div class="text">Caption Three</div>
         </div>
@@ -80,6 +88,31 @@
     <span class="dot"></span> 
     </div>
 
+    <!-- Books Display -->
+    <div class="books-container">
+        <?php while ($row = mysqli_fetch_assoc($result)): ?>
+            <div class="book-card">
+                <img src="<?php echo $row['book_cover']; ?>" alt="Book Cover">
+                <h3><?php echo $row['title']; ?></h3>
+                <div class="price">
+                    <span>LKR <?php echo number_format($row['price'], 2); ?></span>
+                </div>
+                <div class="book-actions">
+                    <button title="Add to Wishlist">
+                        <span class="material-symbols-outlined">favorite</span>
+                    </button>
+                    <button title="Add to Cart">
+                        <span class="material-symbols-outlined">shopping_cart</span>
+                    </button>
+                </div>
+            </div>
+        <?php endwhile; ?>
+    </div>
+
     <script src="function.js"></script>
 </body>
 </html>
+
+<?php
+mysqli_close($conn);
+?>

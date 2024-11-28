@@ -2,7 +2,7 @@
     include 'dbconf.php'; // Include database connection configuration
 
     // Fetch book data from the database
-    $sql = "SELECT title, price, book_cover FROM books";
+    $sql = "SELECT id, title, price, book_cover FROM books";
     $result = mysqli_query($conn, $sql);
 
     if (!$result) {
@@ -104,6 +104,10 @@
                     <button title="Add to Cart">
                         <span class="material-symbols-outlined">shopping_cart</span>
                     </button>
+                    <button title="View Details" onclick="location.href='view.php?id=<?php echo $row['id']; ?>'">
+                        <span class="material-symbols-outlined">visibility</span>
+                    </button>
+
                 </div>
             </div>
         <?php endwhile; ?>

@@ -46,7 +46,7 @@ mysqli_close($conn);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add a book</title>
+    <title>ADD A BOOK</title>
     <link rel="stylesheet" href="addabook_styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
 </head>
@@ -82,6 +82,7 @@ mysqli_close($conn);
     <div class="topnav" id="myTopnav">
         <a href="mainpage.php">Home</a>
         <a href="addbook.php">Add a Book</a>
+        <a href="editpage.php">Edit</a>
         <a href="contact.php">Contact</a>
         <a href="about.php">About</a>
         </a>

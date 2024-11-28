@@ -15,7 +15,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Top Bar with Slider</title>
+    <title>HOME</title>
     <link rel="stylesheet" href="mainpage_styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
 </head>
@@ -55,6 +55,7 @@
     <div class="topnav" id="myTopnav">
         <a href="mainpage.php">Home</a>
         <a href="addbook.php">Add a Book</a>
+        <a href="editpage.php">Edit</a>
         <a href="contact.php">Contact</a>
         <a href="about.php">About</a>
         </a>
@@ -65,18 +66,15 @@
     <div class="slideshow-container">
 
         <div class="mySlides fade">
-            <img src="images/images1.jpg" style="width:100%">
-            <div class="text">Caption One</div>
+            <img src="images/img1.jpg" style="width:100%">
         </div>
 
         <div class="mySlides fade">
-            <img src="images/images2.jpg" style="width:100%">
-            <div class="text">Caption Two</div>
+            <img src="images/img2.jpg" style="width:100%">
         </div>
 
         <div class="mySlides fade">
-            <img src="images/images3.jpg" style="width:100%">
-            <div class="text">Caption Three</div>
+            <img src="images/img3.jpg" style="width:100%">
         </div>
 
     </div>

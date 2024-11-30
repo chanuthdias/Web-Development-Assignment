@@ -101,7 +101,7 @@
                     <button title="Add to Cart">
                         <span class="material-symbols-outlined">shopping_cart</span>
                     </button>
-                    <button title="View Details" onclick="location.href='../pages/view.php?id=<?php echo $row['id']; ?>'">
+                    <button title="View Details" onclick="location.href='view.php?id=<?php echo $row['id']; ?>'">
                         <span class="material-symbols-outlined">visibility</span>
                     </button>
                 </div>

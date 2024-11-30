@@ -24,6 +24,7 @@ include '../includes/dbconf.php'; // Include database connection configuration
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIEW DETAILS</title>
     <link rel="stylesheet" href="/web242/Assigment/assets/css/view_styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
 </head>

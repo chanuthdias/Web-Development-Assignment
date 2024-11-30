@@ -1,5 +1,5 @@
 <?php
-include 'dbconf.php'; // Include database connection configuration
+include '../includes/dbconf.php'; // Include database connection configuration
 
 // Check if 'id' parameter is present in the URL
 if (isset($_GET['id'])) {

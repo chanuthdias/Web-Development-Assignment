@@ -1,5 +1,5 @@
 <?php
-include 'dbconf.php'; // Include database connection configuration
+include '../includes/dbconf.php'; // Include database connection configuration
 
 // Check if an ID is provided
 if (isset($_GET['id'])) {
@@ -54,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EDIT DETAILS</title>
-    <link rel="stylesheet" href="editpage_styles.css">
+    <link rel="stylesheet" href="/web242/Assigment/assets/css/editpage_styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
 </head>
 <body>

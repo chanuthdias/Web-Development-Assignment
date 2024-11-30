@@ -1,5 +1,5 @@
 <?php
-    include 'dbconf.php'; // Include database connection configuration
+include '../includes/dbconf.php'; // Include database connection configuration
 
     // Check if 'id' parameter is present in the URL
     if (isset($_GET['id'])) {
@@ -24,13 +24,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="view_styles.css">
+    <link rel="stylesheet" href="/web242/Assigment/assets/css/view_styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
 </head>
 <body>
+    <button class="back-button" title="BackButton" onclick="location.href='mainpage.php'">
+        <span class="material-symbols-outlined">arrow_back</span>
+    </button>
+
     <!-- Book Details -->
     <div class="book-details-container">
         <img src="<?php echo $book['book_cover']; ?>" alt="Book Cover">
-        <h1><?php echo "Author: " . htmlspecialchars($book['author'], ENT_QUOTES, 'UTF-8'); ?></h1>
+        <h1><?php echo "TITLE: " . htmlspecialchars($book['title'], ENT_QUOTES, 'UTF-8'); ?></h1>
+        <p><strong>author:</strong> <?php echo htmlspecialchars($book['author'], ENT_QUOTES, 'UTF-8'); ?></p>
         <p><strong>ISBN:</strong> <?php echo htmlspecialchars($book['ISBN'], ENT_QUOTES, 'UTF-8'); ?></p>
         <p><strong>Publication Year:</strong> <?php echo htmlspecialchars($book['publication_year'], ENT_QUOTES, 'UTF-8'); ?></p>
         <p><strong>Publisher:</strong> <?php echo htmlspecialchars($book['publisher'], ENT_QUOTES, 'UTF-8'); ?></p>

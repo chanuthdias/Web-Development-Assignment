@@ -1,5 +1,5 @@
 <?php 
-include 'dbconf.php'; // Include database connection configuration
+include '../includes/dbconf.php'; // Include database connection configuration
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Retrieve form data
@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // File upload handling
     $book_cover = $_FILES['book_cover'];
-    $upload_dir = "uploads/"; // Define the upload directory
+    $upload_dir = "../assets/uploads/"; // Define the upload directory
     $upload_file = $upload_dir . basename($book_cover['name']);
     $upload_status = move_uploaded_file($book_cover['tmp_name'], $upload_file);
 
@@ -47,7 +47,7 @@ mysqli_close($conn);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ADD A BOOK</title>
-    <link rel="stylesheet" href="addabook_styles.css">
+    <link rel="stylesheet" href="/web242/Assigment/assets/css/addabook_styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
 </head>
 <body>
@@ -93,7 +93,7 @@ mysqli_close($conn);
     <form action="" method="POST" enctype="multipart/form-data"> <!-- Updated for file upload -->
         <div class="form-group">
             <label for="book_cover">Book Cover</label>
-            <input type="file" id="book_cover" name="book_cover" accept="image/*" required> <!-- Correct input type -->
+            <input type="file" id="book_cover" name="book_cover" accept="assets/image/*" required> <!-- Correct input type -->
         </div>
         <div class="form-group">
             <label for="title">Title</label>

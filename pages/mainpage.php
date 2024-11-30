@@ -1,5 +1,5 @@
 <?php
-    include 'dbconf.php'; // Include database connection configuration
+    include '../includes/dbconf.php'; // Include database connection configuration
 
     // Fetch book data from the database
     $sql = "SELECT id, title, price, book_cover FROM books";
@@ -15,8 +15,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EDIT</title>
-    <link rel="stylesheet" href="editpage_styles.css">
+    <title>HOME</title>
+    <link rel="stylesheet" href="/web242/Assigment/assets/css/mainpage_styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
 </head>
 <body>
@@ -42,6 +42,10 @@
                 <span>0</span>
             </div>
 
+            <!-- <div class="dropdown" title="Menu">
+                <span class="material-symbols-outlined">expand_more</span>
+            </div> -->
+
             <div title="User">
                 <span class="material-symbols-outlined">account_circle</span>
             </div>
@@ -57,46 +61,58 @@
         </a>
     </div>
 
+    <!-- Image Slider -->
+    <div class="slideshow-container">
+
+        <div class="mySlides fade">
+            <img src="../assets/images/img1.jpg" style="width:100%">
+        </div>
+
+        <div class="mySlides fade">
+            <img src="../assets/images/img2.jpg" style="width:100%">
+        </div>
+
+        <div class="mySlides fade">
+            <img src="../assets/images/img3.jpg" style="width:100%">
+        </div>
+
+    </div>    
+    <br>
+
+    <div style="text-align:center">
+    <span class="dot"></span> 
+    <span class="dot"></span> 
+    <span class="dot"></span> 
+    </div>
+
     <!-- Books Display -->
     <div class="books-container">
         <?php while ($row = mysqli_fetch_assoc($result)): ?>
             <div class="book-card">
                 <img src="<?php echo $row['book_cover']; ?>" alt="Book Cover">
                 <h3><?php echo $row['title']; ?></h3>
+                <div class="price">
+                    <span>LKR <?php echo number_format($row['price'], 2); ?></span>
+                </div>
                 <div class="book-actions">
-                    <button title="edit" onclick="location.href='editbook.php?id=<?php echo $row['id']; ?>'">
-                        <span class="material-symbols-outlined">edit</span>
+                    <button title="Add to Wishlist">
+                        <span class="material-symbols-outlined">favorite</span>
                     </button>
-                    <button 
-                        title="delete" 
-                        onclick="confirmDelete(<?php echo $row['id']; ?>)">
-                        <span class="material-symbols-outlined">delete</span>
+                    <button title="Add to Cart">
+                        <span class="material-symbols-outlined">shopping_cart</span>
                     </button>
-                    <script>
-                        function confirmDelete(bookId) {
-                            if (confirm('Are you sure you want to delete this book?')) {
-                                // Redirect to the delete PHP script if confirmed
-                                location.href = `deletebook.php?id=${bookId}`;
-                            }
-                            // Do nothing if the user cancels
-                        }
-                    </script>
+                    <button title="View Details" onclick="location.href='../pages/view.php?id=<?php echo $row['id']; ?>'">
+                        <span class="material-symbols-outlined">visibility</span>
+                    </button>
                 </div>
             </div>
         <?php endwhile; ?>
     </div>
 
+    <script src="../assets/js/function.js"></script>
 </body>
 </html>
 
-<?php if (isset($_GET['message'])): ?>
-    <script>
-        alert('<?php echo htmlspecialchars($_GET['message']); ?>');
-    </script>
-<?php endif; ?>
-
-<?php if (isset($_GET['error'])): ?>
-    <script>
-        alert('<?php echo htmlspecialchars($_GET['error']); ?>');
-    </script>
-<?php endif; ?>
+<?php
+mysqli_close($conn);
+?>

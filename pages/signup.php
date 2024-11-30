@@ -1,6 +1,6 @@
 <?php 
     // Database configuration
-    include "dbconf.php";
+include '../includes/dbconf.php'; // Include database connection configuration
 
     // Handle form submission
     if ($_SERVER['REQUEST_METHOD'] == 'POST') {
@@ -43,7 +43,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SIGN UP</title>
-    <link rel="stylesheet" href="login&signup_styles.css">
+    <link rel="stylesheet" href="/web242/Assigment/assets/css/login&signup_styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
 </head>
 <body>
     <div class="signup-container">

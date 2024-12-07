@@ -40,12 +40,16 @@ $result = mysqli_query($conn, $sql);
             </button>
         </div>
         <div class="icons">
-            <div title="Like">
+            <div title="Like" class="Like">
+                <a href="like.php" style="text-decoration: none; color: inherit;">
                 <span class="material-symbols-outlined">favorite</span>
+                </a>
                 <span>0</span>
             </div>
-            <div title="Cart">
-                <span class="material-symbols-outlined">shopping_cart</span>
+            <div title="Cart" class="Cart">
+                <a href="cart.php" style="text-decoration: none; color: inherit;">
+                    <span class="material-symbols-outlined">shopping_cart</span>
+                </a>
                 <span>0</span>
             </div>
             <div title="User" class="User">

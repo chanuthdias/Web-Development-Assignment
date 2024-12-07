@@ -12,9 +12,6 @@ header("Expires: 0");
 
 include '../includes/dbconf.php';
 
-// Example: Fetch user-specific or general data
-echo "<h1>Welcome, " . htmlspecialchars($_SESSION['name']) . "!</h1>";
-
 $sql = "SELECT id, title, price, book_cover FROM books";
 $result = mysqli_query($conn, $sql);
 
@@ -51,8 +48,10 @@ $result = mysqli_query($conn, $sql);
                 <span class="material-symbols-outlined">shopping_cart</span>
                 <span>0</span>
             </div>
-            <div title="User">
-                <span class="material-symbols-outlined">account_circle</span>
+            <div title="User" class="User">
+                <a href="user.php" style="text-decoration: none; color: inherit;">
+                    <span class="material-symbols-outlined">account_circle</span>
+                </a>
             </div>
             <div title="Logout" class="logout">
                 <a href="logout.php" style="text-decoration: none; color: inherit;">
@@ -94,7 +93,7 @@ $result = mysqli_query($conn, $sql);
                     <span>LKR <?php echo number_format($row['price'], 2); ?></span>
                 </div>
                 <div class="book-actions">
-                    <button class="wishlist-btn" title="Add to Wishlist">
+                    <button title="Add to Wishlist">
                         <span class="material-symbols-outlined">favorite</span>
                     </button>
                     <button title="Add to Cart">

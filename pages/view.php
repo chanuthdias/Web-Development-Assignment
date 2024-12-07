@@ -49,7 +49,7 @@ include '../includes/dbconf.php'; // Include database connection configuration
         <p><strong>Description:</strong> <?php echo nl2br(htmlspecialchars($book['description'], ENT_QUOTES, 'UTF-8')); ?></p>
     </div>
 
-    <script src="function.js"></script>
+    <script src="../assets/js/function.js"></script>
 </body>
 </html>
 

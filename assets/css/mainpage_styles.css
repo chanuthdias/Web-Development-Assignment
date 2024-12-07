@@ -320,10 +320,3 @@ body {
 .book-actions button:hover {
     background-color: #0056b3;
 }
-
-/* Faviourite icon styles */
-.red-button {
-    color: red;
-    background-color: transparent;
-    border: none;
-}

@@ -28,15 +28,3 @@ function showSlides() {
   // Change image every 2 seconds
   setTimeout(showSlides, 2000);
 }
-
-document.addEventListener("DOMContentLoaded", () => {
-  const wishlistButtons = document.querySelectorAll(".wishlist-btn");
-
-  wishlistButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      button.classList.toggle("red-button"); // Toggle the class for red color
-    });
-  });
-});
-
-

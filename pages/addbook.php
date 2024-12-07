@@ -1,44 +1,46 @@
 <?php 
-include '../includes/dbconf.php'; // Include database connection configuration
+    session_start();
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Retrieve form data
-    $title = mysqli_real_escape_string($conn, $_POST['title']);
-    $author = mysqli_real_escape_string($conn, $_POST['author']);
-    $isbn = mysqli_real_escape_string($conn, $_POST['ISBN']);
-    $publication_year = mysqli_real_escape_string($conn, $_POST['publication_year']);
-    $publisher = mysqli_real_escape_string($conn, $_POST['publisher']);
-    $category = mysqli_real_escape_string($conn, $_POST['category']);
-    $number_of_copies = mysqli_real_escape_string($conn, $_POST['number_of_copies']);
-    $price = mysqli_real_escape_string($conn, $_POST['price']);
-    $language = mysqli_real_escape_string($conn, $_POST['language']);
-    $pages = mysqli_real_escape_string($conn, $_POST['pages']);
-    $description = mysqli_real_escape_string($conn, $_POST['description']);
+    include '../includes/dbconf.php'; // Include database connection configuration
 
-    // File upload handling
-    $book_cover = $_FILES['book_cover'];
-    $upload_dir = "../assets/uploads/"; // Define the upload directory
-    $upload_file = $upload_dir . basename($book_cover['name']);
-    $upload_status = move_uploaded_file($book_cover['tmp_name'], $upload_file);
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        // Retrieve form data
+        $title = mysqli_real_escape_string($conn, $_POST['title']);
+        $author = mysqli_real_escape_string($conn, $_POST['author']);
+        $isbn = mysqli_real_escape_string($conn, $_POST['ISBN']);
+        $publication_year = mysqli_real_escape_string($conn, $_POST['publication_year']);
+        $publisher = mysqli_real_escape_string($conn, $_POST['publisher']);
+        $category = mysqli_real_escape_string($conn, $_POST['category']);
+        $number_of_copies = mysqli_real_escape_string($conn, $_POST['number_of_copies']);
+        $price = mysqli_real_escape_string($conn, $_POST['price']);
+        $language = mysqli_real_escape_string($conn, $_POST['language']);
+        $pages = mysqli_real_escape_string($conn, $_POST['pages']);
+        $description = mysqli_real_escape_string($conn, $_POST['description']);
 
-    if ($upload_status) {
-        // Prepare SQL query
-        $sql = "INSERT INTO books (title, author, ISBN, publication_year, publisher, category, number_of_copies, price, language, pages, description, book_cover)
-                VALUES ('$title', '$author', '$isbn', '$publication_year', '$publisher', '$category', '$number_of_copies', '$price', '$language', '$pages', '$description', '$upload_file')";
+        // File upload handling
+        $book_cover = $_FILES['book_cover'];
+        $upload_dir = "../assets/uploads/"; // Define the upload directory
+        $upload_file = $upload_dir . basename($book_cover['name']);
+        $upload_status = move_uploaded_file($book_cover['tmp_name'], $upload_file);
 
-        // Execute query
-        if (mysqli_query($conn, $sql)) {
-            echo "<script>alert('Book added successfully!');</script>";
+        if ($upload_status) {
+            // Prepare SQL query
+            $sql = "INSERT INTO books (title, author, ISBN, publication_year, publisher, category, number_of_copies, price, language, pages, description, book_cover)
+                    VALUES ('$title', '$author', '$isbn', '$publication_year', '$publisher', '$category', '$number_of_copies', '$price', '$language', '$pages', '$description', '$upload_file')";
+
+            // Execute query
+            if (mysqli_query($conn, $sql)) {
+                echo "<script>alert('Book added successfully!');</script>";
+            } else {
+                echo "<script>alert('Error: " . mysqli_error($conn) . "');</script>";
+            }
         } else {
-            echo "<script>alert('Error: " . mysqli_error($conn) . "');</script>";
+            echo "<script>alert('Failed to upload book cover.');</script>";
         }
-    } else {
-        echo "<script>alert('Failed to upload book cover.');</script>";
     }
-}
 
-// Close the database connection
-mysqli_close($conn);
+    // Close the database connection
+    mysqli_close($conn);
 ?>
 
 <!DOCTYPE html>
@@ -79,14 +81,8 @@ mysqli_close($conn);
         </div>
     </div>
 
-    <div class="topnav" id="myTopnav">
-        <a href="mainpage.php">Home</a>
-        <a href="addbook.php">Add a Book</a>
-        <a href="editpage.php">Edit</a>
-        <a href="contact.php">Contact</a>
-        <a href="about.php">About</a>
-        </a>
-    </div>
+    <!-- Include the navigation bar -->
+    <?php include 'navigation.php'; ?>
 
     <div class="addabook-container">
     <h1>ADD A BOOK </h1>

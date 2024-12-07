@@ -1,27 +1,35 @@
-<?php 
-    // Database configuration
-    include '../includes/dbconf.php'; // Include database connection configuration
+<?php
+session_start();
+include '../includes/dbconf.php';
 
-    // Handle form submission
-    if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-        $email = mysqli_real_escape_string($conn, $_POST['email']);
-        $password = mysqli_real_escape_string($conn, $_POST['password']);
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $email = trim($_POST['email']);
+    $password = trim($_POST['password']);
 
-        // Query to check user credentials
-        $sql = "SELECT * FROM userlogins WHERE email = '$email' AND password = '$password'";
-        $result = mysqli_query($conn, $sql);
+    // Query to fetch user credentials
+    $stmt = $conn->prepare("SELECT id, name, role FROM userlogins WHERE email = ? AND password = ?");
+    $stmt->bind_param("ss", $email, $password);
+    $stmt->execute();
+    $result = $stmt->get_result();
 
-        if (mysqli_num_rows($result) > 0) {
-            // Credentials are valid, redirect to nextpage.php
-            header("Location: mainpage.php");
-            exit();
-        } else {
-            // Invalid credentials, show the login page again with an error message
-            echo "<script>alert('Invalid email or password. Please try again.');</script>";
-        }
+    if ($row = $result->fetch_assoc()) {
+        // Set session variables
+        $_SESSION['user_id'] = $row['id'];
+        $_SESSION['name'] = $row['name'];
+        $_SESSION['email'] = $email;
+        $_SESSION['role'] = $row['role']; // Save role in session
+
+        // Redirect to mainpage
+        header("Location: mainpage.php");
+        exit();
+    } else {
+        echo "<script>alert('Invalid email or password. Please try again.');</script>";
     }
 
-    mysqli_close($conn);
+    $stmt->close();
+}
+
+$conn->close();
 ?>
 
 <!DOCTYPE html>

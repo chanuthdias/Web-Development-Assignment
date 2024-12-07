@@ -1,51 +1,51 @@
 <?php
-include '../includes/dbconf.php'; // Include database connection configuration
+    include '../includes/dbconf.php'; // Include database connection configuration
 
-// Check if an ID is provided
-if (isset($_GET['id'])) {
-    $bookId = intval($_GET['id']);
+    // Check if an ID is provided
+    if (isset($_GET['id'])) {
+        $bookId = intval($_GET['id']);
 
-    // Fetch the existing data from the database
-    $sql = "SELECT * FROM books WHERE id = ?";
-    $stmt = $conn->prepare($sql);
-    $stmt->bind_param('i', $bookId);
-    $stmt->execute();
-    $result = $stmt->get_result();
-    $book = $result->fetch_assoc();
+        // Fetch the existing data from the database
+        $sql = "SELECT * FROM books WHERE id = ?";
+        $stmt = $conn->prepare($sql);
+        $stmt->bind_param('i', $bookId);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $book = $result->fetch_assoc();
 
-    if (!$book) {
-        die("Book not found.");
-    }
-} else {
-    die("Invalid request.");
-}
-
-// Handle form submission
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $title = $_POST['title'];
-    $author = $_POST['author'];
-    $isbn = $_POST['isbn'];
-    $publicationYear = $_POST['publication_year'];
-    $publisher = $_POST['publisher'];
-    $category = $_POST['category'];
-    $numberOfCopies = $_POST['number_of_copies'];
-    $price = $_POST['price'];
-    $language = $_POST['language'];
-    $pages = $_POST['pages'];
-    $description = $_POST['description'];
-    $bookCover = $_POST['book_cover']; // For simplicity, handling image URL as a text field
-
-    // Update the book details
-    $updateSql = "UPDATE books SET title = ?, author = ?, ISBN = ?, publication_year = ?, publisher = ?, category = ?, number_of_copies = ?, price = ?, language = ?, pages = ?, description = ?, book_cover = ? WHERE id = ?";
-    $stmt = $conn->prepare($updateSql);
-    $stmt->bind_param('ssissssissssi', $title, $author, $isbn, $publicationYear, $publisher, $category, $numberOfCopies, $price, $language, $pages, $description, $bookCover, $bookId);
-    
-    if ($stmt->execute()) {
-        header("Location: editpage.php?id=$bookId&message=Book updated successfully");
+        if (!$book) {
+            die("Book not found.");
+        }
     } else {
-        header("Location: editbook.php?id=$bookId&error=Error updating book");
+        die("Invalid request.");
     }
-}
+
+    // Handle form submission
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $title = $_POST['title'];
+        $author = $_POST['author'];
+        $isbn = $_POST['isbn'];
+        $publicationYear = $_POST['publication_year'];
+        $publisher = $_POST['publisher'];
+        $category = $_POST['category'];
+        $numberOfCopies = $_POST['number_of_copies'];
+        $price = $_POST['price'];
+        $language = $_POST['language'];
+        $pages = $_POST['pages'];
+        $description = $_POST['description'];
+        $bookCover = $_POST['book_cover']; // For simplicity, handling image URL as a text field
+
+        // Update the book details
+        $updateSql = "UPDATE books SET title = ?, author = ?, ISBN = ?, publication_year = ?, publisher = ?, category = ?, number_of_copies = ?, price = ?, language = ?, pages = ?, description = ?, book_cover = ? WHERE id = ?";
+        $stmt = $conn->prepare($updateSql);
+        $stmt->bind_param('ssissssissssi', $title, $author, $isbn, $publicationYear, $publisher, $category, $numberOfCopies, $price, $language, $pages, $description, $bookCover, $bookId);
+        
+        if ($stmt->execute()) {
+            header("Location: editpage.php?id=$bookId&message=Book updated successfully");
+        } else {
+            header("Location: editbook.php?id=$bookId&error=Error updating book");
+        }
+    }
 ?>
 
 <!DOCTYPE html>

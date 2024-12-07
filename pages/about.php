@@ -1,3 +1,8 @@
+<?php
+session_start();
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -36,14 +41,8 @@
         </div>
     </div>
 
-    <div class="topnav" id="myTopnav">
-        <a href="mainpage.php">Home</a>
-        <a href="addbook.php">Add a Book</a>
-        <a href="editpage.php">Edit</a>
-        <a href="contact.php">Contact</a>
-        <a href="about.php">About</a>
-        </a>
-    </div>
+    <!-- Include the navigation bar -->
+    <?php include 'navigation.php'; ?>
 
     <h1>ABOUT PAGE</h1>
 </body>

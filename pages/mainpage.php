@@ -1,13 +1,23 @@
 <?php
-    include '../includes/dbconf.php'; // Include database connection configuration
+session_start();
 
-    // Fetch book data from the database
-    $sql = "SELECT id, title, price, book_cover FROM books";
-    $result = mysqli_query($conn, $sql);
+if (!isset($_SESSION['user_id'])) {
+    header("Location: login.php");
+    exit();
+}
 
-    if (!$result) {
-        die("Error fetching books: " . mysqli_error($conn));
-    }
+header("Cache-Control: no-cache, no-store, must-revalidate");
+header("Pragma: no-cache");
+header("Expires: 0");
+
+include '../includes/dbconf.php';
+
+// Example: Fetch user-specific or general data
+echo "<h1>Welcome, " . htmlspecialchars($_SESSION['name']) . "!</h1>";
+
+$sql = "SELECT id, title, price, book_cover FROM books";
+$result = mysqli_query($conn, $sql);
+
 ?>
 
 <!DOCTYPE html>
@@ -23,7 +33,7 @@
     <!-- Top Bar -->
     <div class="top-bar">
         <div class="logo">
-            <img src="https://via.placeholder.com/40" alt="Logo">
+            <img src="../assets/images/logo.png" alt="Logo">
             <span>Company Name</span>
         </div>
         <div class="search-bar">
@@ -41,48 +51,37 @@
                 <span class="material-symbols-outlined">shopping_cart</span>
                 <span>0</span>
             </div>
-
-            <!-- <div class="dropdown" title="Menu">
-                <span class="material-symbols-outlined">expand_more</span>
-            </div> -->
-
             <div title="User">
                 <span class="material-symbols-outlined">account_circle</span>
+            </div>
+            <div title="Logout" class="logout">
+                <a href="logout.php" style="text-decoration: none; color: inherit;">
+                    <span class="material-symbols-outlined">logout</span>
+                </a>
             </div>
         </div>
     </div>
 
-    <div class="topnav" id="myTopnav">
-        <a href="mainpage.php">Home</a>
-        <a href="addbook.php">Add a Book</a>
-        <a href="editpage.php">Edit</a>
-        <a href="contact.php">Contact</a>
-        <a href="about.php">About</a>
-        </a>
-    </div>
+    <!-- Include the navigation bar -->
+    <?php include 'navigation.php'; ?>
 
     <!-- Image Slider -->
     <div class="slideshow-container">
-
         <div class="mySlides fade">
             <img src="../assets/images/img1.jpg" style="width:100%">
         </div>
-
         <div class="mySlides fade">
             <img src="../assets/images/img2.jpg" style="width:100%">
         </div>
-
         <div class="mySlides fade">
             <img src="../assets/images/img3.jpg" style="width:100%">
         </div>
-
     </div>    
     <br>
-
     <div style="text-align:center">
-    <span class="dot"></span> 
-    <span class="dot"></span> 
-    <span class="dot"></span> 
+        <span class="dot"></span> 
+        <span class="dot"></span> 
+        <span class="dot"></span> 
     </div>
 
     <!-- Books Display -->
@@ -95,7 +94,7 @@
                     <span>LKR <?php echo number_format($row['price'], 2); ?></span>
                 </div>
                 <div class="book-actions">
-                    <button title="Add to Wishlist">
+                    <button class="wishlist-btn" title="Add to Wishlist">
                         <span class="material-symbols-outlined">favorite</span>
                     </button>
                     <button title="Add to Cart">

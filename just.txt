@@ -1,0 +1,2 @@
+// Example: Fetch user-specific or general data
+echo "<h1>Welcome, " . htmlspecialchars($_SESSION['name']) . "!</h1>";

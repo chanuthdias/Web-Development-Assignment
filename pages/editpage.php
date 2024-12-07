@@ -1,4 +1,6 @@
 <?php
+session_start();
+
 include '../includes/dbconf.php'; // Include database connection configuration
 
     // Fetch book data from the database
@@ -48,14 +50,8 @@ include '../includes/dbconf.php'; // Include database connection configuration
         </div>
     </div>
 
-    <div class="topnav" id="myTopnav">
-        <a href="mainpage.php">Home</a>
-        <a href="addbook.php">Add a Book</a>
-        <a href="editpage.php">Edit</a>
-        <a href="contact.php">Contact</a>
-        <a href="about.php">About</a>
-        </a>
-    </div>
+    <!-- Include the navigation bar -->
+    <?php include 'navigation.php'; ?>
 
     <!-- Books Display -->
     <div class="books-container">

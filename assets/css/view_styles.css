@@ -29,6 +29,8 @@ body {
     text-align: center;
     overflow: hidden;
     transition: transform 0.2s;
+    margin-top: 50px;
+    margin-bottom: 50px;
 }
 
 /* Make the image a little bigger */

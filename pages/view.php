@@ -53,6 +53,8 @@ include '../includes/dbconf.php'; // Include database connection configuration
 </body>
 </html>
 
+<?php include 'footer.php'; ?>
+
 <?php
 mysqli_close($conn);
 ?>

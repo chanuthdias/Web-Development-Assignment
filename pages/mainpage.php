@@ -100,9 +100,12 @@ $result = mysqli_query($conn, $sql);
                     <button title="Add to Wishlist">
                         <span class="material-symbols-outlined">favorite</span>
                     </button>
-                    <button title="Add to Cart">
-                        <span class="material-symbols-outlined">shopping_cart</span>
-                    </button>
+                    <form method="POST" action="cart.php">
+                        <input type="hidden" name="book_id" value="<?php echo $row['id']; ?>">
+                            <button type="submit" title="Add to Cart">
+                                <span class="material-symbols-outlined">shopping_cart</span>
+                            </button>
+                    </form>
                     <button title="View Details" onclick="location.href='view.php?id=<?php echo $row['id']; ?>'">
                         <span class="material-symbols-outlined">visibility</span>
                     </button>
@@ -114,6 +117,8 @@ $result = mysqli_query($conn, $sql);
     <script src="../assets/js/function.js"></script>
 </body>
 </html>
+
+<?php include 'footer.php'; ?>
 
 <?php
 mysqli_close($conn);

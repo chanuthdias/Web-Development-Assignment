@@ -1,6 +1,5 @@
 <?php
 session_start();
-
 ?>
 
 <!DOCTYPE html>
@@ -16,7 +15,7 @@ session_start();
     <!-- Top Bar -->
     <div class="top-bar">
         <div class="logo">
-            <img src="https://via.placeholder.com/40" alt="Logo">
+            <img src="../assets/images/logo.png" alt="Logo">
             <span>Company Name</span>
         </div>
         <div class="search-bar">
@@ -44,6 +43,13 @@ session_start();
     <!-- Include the navigation bar -->
     <?php include 'navigation.php'; ?>
 
-    <h1>ABOUT PAGE</h1>
+    <!-- Main Content -->
+    <div class="content">
+        <h1>ABOUT PAGE</h1>
+        <p>Welcome to the About Page! This is where you see information about our website or company.</p>
+    </div>
+
+    <!-- Footer -->
+    <?php include 'footer.php'; ?>
 </body>
 </html>

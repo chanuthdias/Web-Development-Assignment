@@ -56,9 +56,9 @@
     <!-- Top Bar -->
     <div class="top-bar">
         <div class="logo">
-            <img src="https://via.placeholder.com/40" alt="Logo">
+            <img src="../assets/images/logo.png" alt="Logo">
             <span>Company Name</span>
-        </div>
+        </div>>
         <div class="search-bar">
             <input type="text" placeholder="Search">
             <button title="Search">
@@ -142,3 +142,5 @@
 </div>
 </body>
 </html>
+
+<?php include 'footer.php'; ?>

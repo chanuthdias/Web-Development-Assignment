@@ -16,13 +16,14 @@ if (!$result) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EDIT</title>
+    <title>Edit</title>
     <link rel="stylesheet" href="/web242/Assigment/assets/css/editpage_styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
 </head>
 <body>
     <!-- Top Bar -->
     <?php include 'top-bar.php'; ?>
+    
     <!-- Include the navigation bar -->
     <?php include 'navigation.php'; ?>
 
@@ -32,15 +33,14 @@ if (!$result) {
         <div class="books-container">
             <?php while ($row = mysqli_fetch_assoc($result)): ?>
                 <div class="book-card">
-                    <img src="<?php echo $row['book_cover']; ?>" alt="Book Cover">
-                    <h3><?php echo $row['title']; ?></h3>
+                    <!-- Check if book cover exists -->
+                    <img src="<?php echo htmlspecialchars($row['book_cover'], ENT_QUOTES, 'UTF-8'); ?>" alt="Book Cover">
+                    <h3><?php echo htmlspecialchars($row['title'], ENT_QUOTES, 'UTF-8'); ?></h3>
                     <div class="book-actions">
-                        <button title="edit" onclick="location.href='editbook.php?id=<?php echo $row['id']; ?>'">
+                        <button title="Edit" onclick="location.href='editbook.php?id=<?php echo $row['id']; ?>'">
                             <span class="material-symbols-outlined">edit</span>
                         </button>
-                        <button 
-                            title="delete" 
-                            onclick="confirmDelete(<?php echo $row['id']; ?>)">
+                        <button title="Delete" onclick="confirmDelete(<?php echo $row['id']; ?>)">
                             <span class="material-symbols-outlined">delete</span>
                         </button>
                         <script>
@@ -49,7 +49,6 @@ if (!$result) {
                                     // Redirect to the delete PHP script if confirmed
                                     location.href = `../php_functions/deletebook.php?id=${bookId}`;
                                 }
-                                // Do nothing if the user cancels
                             }
                         </script>
                     </div>
@@ -65,12 +64,12 @@ if (!$result) {
 
 <?php if (isset($_GET['message'])): ?>
     <script>
-        alert('<?php echo htmlspecialchars($_GET['message']); ?>');
+        alert('<?php echo htmlspecialchars($_GET['message'], ENT_QUOTES, 'UTF-8'); ?>');
     </script>
 <?php endif; ?>
 
 <?php if (isset($_GET['error'])): ?>
     <script>
-        alert('<?php echo htmlspecialchars($_GET['error']); ?>');
+        alert('<?php echo htmlspecialchars($_GET['error'], ENT_QUOTES, 'UTF-8'); ?>');
     </script>
 <?php endif; ?>

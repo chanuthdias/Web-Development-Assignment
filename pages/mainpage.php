@@ -28,7 +28,7 @@ $result = mysqli_query($conn, $sql);
 </head>
 <body>
     <!-- Top Bar -->
-    <?php include 'top-bar.php'; ?>
+    <?php include 'top-bar-withSearch.php'; ?>
 
     <!-- Include the navigation bar -->
     <?php include 'navigation.php'; ?>

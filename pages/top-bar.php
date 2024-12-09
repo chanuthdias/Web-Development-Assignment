@@ -4,12 +4,6 @@
         <img src="../assets/images/logo.png" alt="Logo">
         <span>Company Name</span>
     </div>
-    <div class="search-bar">
-        <input type="text" placeholder="Search">
-        <button title="Search">
-            <span class="material-symbols-outlined">search</span>
-        </button>
-    </div>
     <div class="icons">
         <div title="Like" class="Like">
             <a href="like.php" style="text-decoration: none; color: inherit;">
@@ -29,7 +23,7 @@
             </a>
         </div>
         <div title="Logout" class="logout">
-            <a href="php_functions/logout.php" style="text-decoration: none; color: inherit;">
+            <a href="../php_functions/logout.php" style="text-decoration: none; color: inherit;">
                 <span class="material-symbols-outlined">logout</span>
             </a>
         </div>

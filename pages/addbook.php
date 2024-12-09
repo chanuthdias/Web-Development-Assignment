@@ -66,7 +66,7 @@
     <form action="" method="POST" enctype="multipart/form-data"> <!-- Updated for file upload -->
         <div class="form-group">
             <label for="book_cover">Book Cover</label>
-            <input type="file" id="book_cover" name="book_cover" accept="assets/image/*" required> <!-- Correct input type -->
+            <input type="file" id="book_cover" name="book_cover" required> <!-- Correct input type -->
         </div>
         <div class="form-group">
             <label for="title">Title</label>

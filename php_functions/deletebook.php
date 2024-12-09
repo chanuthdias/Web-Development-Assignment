@@ -16,7 +16,7 @@
 
             if ($executed) {
                 // Redirect to the edit page with a success message
-                header("Location: editpage.php?message=Book+deleted+successfully");
+                header("Location: ../pages/editpage.php?message=Book+deleted+successfully");
                 exit();
             } else {
                 die("Error deleting book: " . mysqli_stmt_error($stmt));
@@ -28,7 +28,7 @@
         }
     } else {
         // Redirect back if 'id' is not present
-        header("Location: update&deletebook.php?error=No+book+ID+provided");
+        header("Location: ../pages/update&deletebook.php?error=No+book+ID+provided");
         exit();
     }
 

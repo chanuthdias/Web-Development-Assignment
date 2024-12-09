@@ -12,6 +12,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['book_id'], $_POST['qu
     }
 }
 
-header("Location: cart.php");
+header("Location: ../pages/cart.php");
 exit();
 ?>

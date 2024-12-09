@@ -30,10 +30,12 @@
 
             // Execute query
             if (mysqli_query($conn, $sql)) {
-                echo "<script>alert('Book added successfully!');</script>";
+                // Use JavaScript to show the success message and redirect after it
+                echo "<script>alert('Book added successfully!');window.location.href = 'addbook.php';</script>";
             } else {
                 echo "<script>alert('Error: " . mysqli_error($conn) . "');</script>";
             }
+
         } else {
             echo "<script>alert('Failed to upload book cover.');</script>";
         }
@@ -54,32 +56,7 @@
 </head>
 <body>
     <!-- Top Bar -->
-    <div class="top-bar">
-        <div class="logo">
-            <img src="../assets/images/logo.png" alt="Logo">
-            <span>Company Name</span>
-        </div>>
-        <div class="search-bar">
-            <input type="text" placeholder="Search">
-            <button title="Search">
-                <span class="material-symbols-outlined">search</span>
-            </button>
-        </div>
-        <div class="icons">
-            <div title="Like">
-                <span class="material-symbols-outlined">favorite</span>
-                <span>0</span>
-            </div>
-            <div title="Cart">
-                <span class="material-symbols-outlined">shopping_cart</span>
-                <span>0</span>
-            </div>
-
-            <div title="User">
-                <span class="material-symbols-outlined">account_circle</span>
-            </div>
-        </div>
-    </div>
+    <?php include 'top-bar.php'; ?>
 
     <!-- Include the navigation bar -->
     <?php include 'navigation.php'; ?>

@@ -6,6 +6,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['book_id'])) {
     unset($_SESSION['cart'][$book_id]);
 }
 
-header("Location: cart.php");
+header("Location: ../pages/cart.php");
 exit();
 ?>

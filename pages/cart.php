@@ -72,7 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['book_id'])) {
                             <td><?php echo $book['title']; ?></td>
                             <td>LKR <?php echo number_format($book['price'], 2); ?></td>
                             <td>
-                                <form method="POST" action="update_cart.php">
+                                <form method="POST" action="../php_functions/update_cart.php">
                                     <input type="hidden" name="book_id" value="<?php echo $book_id; ?>">
                                     <input type="number" name="quantity" value="<?php echo $book['quantity']; ?>" min="1">
                                     <button type="submit">Update</button>
@@ -80,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['book_id'])) {
                             </td>
                             <td>LKR <?php echo number_format($book['price'] * $book['quantity'], 2); ?></td>
                             <td>
-                                <form method="POST" action="remove_from_cart.php">
+                                <form method="POST" action="../php_functions/remove_from_cart.php">
                                     <input type="hidden" name="book_id" value="<?php echo $book_id; ?>">
                                     <button type="submit">Remove</button>
                                 </form>

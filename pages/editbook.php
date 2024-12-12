@@ -125,7 +125,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <textarea id="description" name="description" required><?php echo htmlspecialchars($book['description']); ?></textarea><br>
 
         <label for="book_cover">Upload Book Cover:</label>
-        <input type="file" id="book_cover" name="book_cover" accept="assets/image/*" required><br><br>
+        <input type="file" id="book_cover" name="book_cover" value="<?php echo htmlspecialchars($book['book_cover']); ?>"> <br><br>
 
         <button type="submit">Update Book</button>
     </form>

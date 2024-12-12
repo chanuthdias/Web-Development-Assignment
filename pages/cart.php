@@ -95,5 +95,3 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['book_id'])) {
     </div>
 </body>
 </html>
-
-<?php include 'footer.php'; ?>

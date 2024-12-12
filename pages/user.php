@@ -24,5 +24,3 @@ echo "<h1>Welcome, " . htmlspecialchars($_SESSION['name']) . "!</h1>";
     
 </body>
 </html>
-
-<?php include 'footer.php'; ?>

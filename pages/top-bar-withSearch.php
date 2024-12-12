@@ -5,10 +5,12 @@
         <span>Company Name</span>
     </div>
     <div class="search-bar">
-        <input type="text" placeholder="Search">
-        <button title="Search">
-            <span class="material-symbols-outlined">search</span>
-        </button>
+        <form action="search.php" method="GET">
+            <input type="text" name="query" placeholder="Search by name" required>
+            <button type="submit" title="Search">
+                <span class="material-symbols-outlined">search</span>
+            </button>
+        </form>
     </div>
     <div class="icons">
         <div title="Like" class="Like">

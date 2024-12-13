@@ -1,5 +1,6 @@
 <?php
-include '../includes/dbconf.php'; // Include database connection configuration
+include '../includes/dbconf.php'; 
+require_once '../includes/config.php';
 
     // Check if 'id' parameter is present in the URL
     if (isset($_GET['id'])) {
@@ -29,7 +30,7 @@ include '../includes/dbconf.php'; // Include database connection configuration
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
 </head>
 <body>
-    <button class="back-button" title="BackButton" onclick="location.href='mainpage.php'">
+    <button class="back-button" title="BackButton" onclick="location.href='<?php echo FILEPATH_MAIN_PAGE; ?>'">
         <span class="material-symbols-outlined">arrow_back</span>
     </button>
 
@@ -49,7 +50,7 @@ include '../includes/dbconf.php'; // Include database connection configuration
         <p><strong>Description:</strong> <?php echo nl2br(htmlspecialchars($book['description'], ENT_QUOTES, 'UTF-8')); ?></p>
     </div>
 
-    <script src="../assets/js/function.js"></script>
+    <script src="<?php echo FILEPATH_JS_FUNCTION; ?>"></script>
 </body>
 </html>
 

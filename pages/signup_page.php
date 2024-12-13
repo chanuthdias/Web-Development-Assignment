@@ -1,6 +1,7 @@
 <?php 
     // Database configuration
-include '../includes/dbconf.php'; // Include database connection configuration
+include '../includes/dbconf.php';
+require_once '../includes/config.php';
 
     // Handle form submission
     if ($_SERVER['REQUEST_METHOD'] == 'POST') {
@@ -26,7 +27,7 @@ include '../includes/dbconf.php'; // Include database connection configuration
             if (mysqli_query($conn, $sql)) {
                 echo "<script>alert('Sign-up successful!');</script>";
                 // Redirect to login page
-                header("Location: login.php");
+                header("Location: " . FILEPATH_LOGIN);
                 exit();
             } else {
                 echo "<script>alert('Error: " . mysqli_error($conn) . "');</script>";
@@ -69,7 +70,7 @@ include '../includes/dbconf.php'; // Include database connection configuration
             <br><br>
             <button type="submit" class="submit-btn">Sign Up</button>
             <br><br>
-            <center><a href="login.php" class="white-text">Already have an account?</a></center>
+            <center><a href="<?php echo FILEPATH_LOGIN; ?>" class="white-text">Already have an account?</a></center>
         </form>
     </div>
 </body>

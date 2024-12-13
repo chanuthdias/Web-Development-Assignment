@@ -6,24 +6,24 @@
     </div>
     <div class="icons">
         <div title="Like" class="Like">
-            <a href="like.php" style="text-decoration: none; color: inherit;">
+            <a href="<?php echo FILEPATH_LIKE_PAGE; ?>" style="text-decoration: none; color: inherit;">
             <span class="material-symbols-outlined">favorite</span>
             </a>
             <span>0</span>
         </div>
         <div title="Cart" class="Cart">
-            <a href="cart.php" style="text-decoration: none; color: inherit;">
+            <a href="<?php echo FILEPATH_CART; ?>" style="text-decoration: none; color: inherit;">
                 <span class="material-symbols-outlined">shopping_cart</span>
             </a>
             <span>0</span>
         </div>
         <div title="User" class="User">
-            <a href="user.php" style="text-decoration: none; color: inherit;">
+            <a href="<?php echo FILEPATH_USER_INFO; ?>" style="text-decoration: none; color: inherit;">
                 <span class="material-symbols-outlined">account_circle</span>
             </a>
         </div>
         <div title="Logout" class="logout">
-            <a href="../php_functions/logout.php" style="text-decoration: none; color: inherit;">
+            <a href="<?php echo FILEPATH_LOGOUT; ?>" style="text-decoration: none; color: inherit;">
                 <span class="material-symbols-outlined">logout</span>
             </a>
         </div>

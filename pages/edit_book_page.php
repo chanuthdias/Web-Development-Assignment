@@ -1,5 +1,6 @@
 <?php
-include '../includes/dbconf.php'; // Include database connection configuration
+include '../includes/dbconf.php';
+require_once '../includes/config.php';
 
 // Check if an ID is provided
 if (isset($_GET['id'])) {
@@ -67,10 +68,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         WHERE id = $bookId";
 
     if ($conn->query($updateSql)) {
-        header("Location: editpage.php?id=$bookId&message=Book updated successfully");
+        header("Location: " . FILEPATH_EDIT_PAGE . "?id=$bookId&message=Book updated successfully");
         exit();
     } else {
-        header("Location: editbook.php?id=$bookId&error=Error updating book");
+        header("Location: " . FILEPATH_EDIT_BOOK . "?id=$bookId&error=Error updating book");
     }
 }
 ?>
@@ -85,7 +86,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
 </head>
 <body>
-    <button class="back-button" title="BackButton" onclick="location.href='editpage.php'">
+    <button class="back-button" title="BackButton" onclick="location.href='<?php echo FILEPATH_EDIT_PAGE; ?>'">
         <span class="material-symbols-outlined">arrow_back</span>
     </button>
 
@@ -132,4 +133,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </body>
 </html>
 
-<?php include 'footer.php'; ?>
+<!-- Footer -->
+<?php include FILEPATH_FOOTER; ?>

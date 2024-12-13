@@ -1,5 +1,6 @@
 <?php
-    include '../includes/dbconf.php'; // Include database connection configuration
+    include '../includes/dbconf.php';
+    require_once '../includes/config.php';
 
     // Check if 'id' parameter is present in the URL
     if (isset($_GET['id'])) {
@@ -16,7 +17,7 @@
 
             if ($executed) {
                 // Redirect to the edit page with a success message
-                header("Location: ../pages/editpage.php?message=Book+deleted+successfully");
+                header("Location: " . FILEPATH_EDIT_PAGE . "?message=Book+deleted+successfully");
                 exit();
             } else {
                 die("Error deleting book: " . mysqli_stmt_error($stmt));
@@ -28,9 +29,10 @@
         }
     } else {
         // Redirect back if 'id' is not present
-        header("Location: ../pages/update&deletebook.php?error=No+book+ID+provided");
+        header("Location: " . FILEPATH_EDIT_PAGE . "?error=No+book+ID+provided");
         exit();
     }
 
     //mysqli_close($conn); // Close the database connection
 ?>
+

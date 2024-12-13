@@ -1,7 +1,7 @@
 <?php 
     session_start();
-
-    include '../includes/dbconf.php'; // Include database connection configuration
+    include '../includes/dbconf.php';
+    require_once '../includes/config.php';
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Retrieve form data
@@ -31,7 +31,7 @@
             // Execute query
             if (mysqli_query($conn, $sql)) {
                 // Use JavaScript to show the success message and redirect after it
-                echo "<script>alert('Book added successfully!');window.location.href = 'addbook.php';</script>";
+                echo "<script>alert('Book added successfully!');window.location.href = '" . FILEPATH_ADD_BOOK . "';</script>";
             } else {
                 echo "<script>alert('Error: " . mysqli_error($conn) . "');</script>";
             }
@@ -56,10 +56,10 @@
 </head>
 <body>
     <!-- Top Bar -->
-    <?php include 'top-bar.php'; ?>
+    <?php include FILEPATH_OTHER_PAGES_TOP_BAR; ?>
 
     <!-- Include the navigation bar -->
-    <?php include 'navigation.php'; ?>
+    <?php include FILEPATH_NAVIGATION; ?>
 
     <div class="addabook-container">
     <h1>ADD A BOOK </h1>
@@ -120,4 +120,5 @@
 </body>
 </html>
 
-<?php include 'footer.php'; ?>
+<!-- Footer -->
+<?php include FILEPATH_FOOTER; ?>

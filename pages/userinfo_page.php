@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once '../includes/config.php';
 
 // Example: Fetch user-specific or general data
 echo "<h1>Welcome, " . htmlspecialchars($_SESSION['name']) . "!</h1>";
@@ -16,11 +17,11 @@ echo "<h1>Welcome, " . htmlspecialchars($_SESSION['name']) . "!</h1>";
 </head>
 <body>
 
-<button class="back-button" title="BackButton" onclick="location.href='mainpage.php'">
+<button class="back-button" title="BackButton" onclick="location.href='<?php echo FILEPATH_MAIN_PAGE; ?>'">
     <span class="material-symbols-outlined">arrow_back</span>
 </button>
 
-<script src="../assets/js/function.js"></script>
+<script src="<?php echo FILEPATH_JS_FUNCTION; ?>"></script>
     
 </body>
 </html>

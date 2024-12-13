@@ -1,3 +1,7 @@
+<?php
+require_once '../includes/config.php';
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,13 +13,15 @@
 </head>
 <body>
 
-<button class="back-button" title="BackButton" onclick="location.href='mainpage.php'">
+<button class="back-button" title="BackButton" onclick="location.href='<?php echo FILEPATH_MAIN_PAGE; ?>'">
     <span class="material-symbols-outlined">arrow_back</span>
 </button>
 
 <h1>ADD TO LIKE PAGE</h1>
 
-<script src="../assets/js/function.js"></script>
+<script src="<?php echo FILEPATH_JS_FUNCTION; ?>"></script>
+
     
 </body>
 </html>
+

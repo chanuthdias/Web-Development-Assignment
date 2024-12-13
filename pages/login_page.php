@@ -1,6 +1,7 @@
 <?php
 session_start();
 include '../includes/dbconf.php';
+require_once '../includes/config.php';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $email = trim($_POST['email']);
@@ -20,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $_SESSION['role'] = $row['role']; // Save role in session
 
         // Redirect to mainpage
-        header("Location: mainpage.php");
+        header("Location: " . FILEPATH_MAIN_PAGE);
         exit();
     } else {
         echo "<script>alert('Invalid email or password. Please try again.');</script>";
@@ -56,7 +57,7 @@ $conn->close();
             <br><br>
             <button type="submit" class="submit-btn">Login</button>
             <br><br>
-            <center><a href="signup.php" class="white-text">Don't have an account? Sign up</a></center>
+            <center><a href="<?php echo FILEPATH_SIGNUP; ?>" class="white-text">Don't have an account? Sign up</a></center>
         </form>
     </div>
 </body>

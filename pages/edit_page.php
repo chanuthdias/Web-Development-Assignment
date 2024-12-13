@@ -1,6 +1,7 @@
 <?php
 session_start();
-include '../includes/dbconf.php'; // Include database connection configuration
+include '../includes/dbconf.php';
+require_once '../includes/config.php';
 
 // Fetch book data from the database
 $sql = "SELECT id, title, price, book_cover FROM books";
@@ -22,10 +23,10 @@ if (!$result) {
 </head>
 <body>
     <!-- Top Bar -->
-    <?php include 'top-bar.php'; ?>
-    
+    <?php include FILEPATH_OTHER_PAGES_TOP_BAR; ?>
+
     <!-- Include the navigation bar -->
-    <?php include 'navigation.php'; ?>
+    <?php include FILEPATH_NAVIGATION; ?>
 
     <!-- Main Content -->
     <div class="content">
@@ -37,7 +38,7 @@ if (!$result) {
                     <img src="<?php echo htmlspecialchars($row['book_cover'], ENT_QUOTES, 'UTF-8'); ?>" alt="Book Cover">
                     <h3><?php echo htmlspecialchars($row['title'], ENT_QUOTES, 'UTF-8'); ?></h3>
                     <div class="book-actions">
-                        <button title="Edit" onclick="location.href='editbook.php?id=<?php echo $row['id']; ?>'">
+                        <button title="Edit" onclick="location.href='<?php echo FILEPATH_EDIT_BOOK . '?id=' . $row['id']; ?>'">
                             <span class="material-symbols-outlined">edit</span>
                         </button>
                         <button title="Delete" onclick="confirmDelete(<?php echo $row['id']; ?>)">
@@ -47,7 +48,8 @@ if (!$result) {
                             function confirmDelete(bookId) {
                                 if (confirm('Are you sure you want to delete this book?')) {
                                     // Redirect to the delete PHP script if confirmed
-                                    location.href = `../php_functions/deletebook.php?id=${bookId}`;
+                                    location.href = `<?php echo FILEPATH_DELETE_BOOK; ?>?id=${bookId}`;
+
                                 }
                             }
                         </script>
@@ -58,7 +60,7 @@ if (!$result) {
     </div>
 
     <!-- Footer -->
-    <?php include 'footer.php'; ?>
+    <?php include FILEPATH_FOOTER; ?>
 </body>
 </html>
 

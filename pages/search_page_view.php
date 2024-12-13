@@ -1,5 +1,6 @@
 <?php
-include '../includes/dbconf.php'; // Include database connection configuration
+include '../includes/dbconf.php';
+require_once '../includes/config.php';
 
 // Check if 'id' parameter is present in the URL
 if (isset($_GET['id'])) {
@@ -49,7 +50,7 @@ if (isset($_GET['id'])) {
         <p><strong>Description:</strong> <?php echo nl2br(htmlspecialchars($book['description'], ENT_QUOTES, 'UTF-8')); ?></p>
     </div>
 
-    <script src="../assets/js/function.js"></script>
+    <script src="<?php echo FILEPATH_JS_FUNCTION; ?>"></script>
 </body>
 </html>
 

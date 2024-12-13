@@ -1,6 +1,7 @@
 <?php
 session_start();
 include '../includes/dbconf.php';
+require_once '../includes/config.php';
 
 // Initialize the cart if it doesn't exist
 if (!isset($_SESSION['cart'])) {
@@ -47,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['book_id'])) {
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
 </head>
 <body>
-    <button class="back-button" title="BackButton" onclick="location.href='mainpage.php'">
+    <button class="back-button" title="BackButton" onclick="location.href='<?php echo FILEPATH_MAIN_PAGE; ?>'">
         <span class="material-symbols-outlined">arrow_back</span>
     </button><br><br><br><br>
 
@@ -72,7 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['book_id'])) {
                             <td><?php echo $book['title']; ?></td>
                             <td>LKR <?php echo number_format($book['price'], 2); ?></td>
                             <td>
-                                <form method="POST" action="../php_functions/update_cart.php">
+                                <form method="POST" action="<?php echo FILEPATH_UPDATE_CART; ?>">
                                     <input type="hidden" name="book_id" value="<?php echo $book_id; ?>">
                                     <input type="number" name="quantity" value="<?php echo $book['quantity']; ?>" min="1">
                                     <button type="submit">Update</button>
@@ -80,7 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['book_id'])) {
                             </td>
                             <td>LKR <?php echo number_format($book['price'] * $book['quantity'], 2); ?></td>
                             <td>
-                                <form method="POST" action="../php_functions/remove_from_cart.php">
+                                <form method="POST" action="<?php echo FILEPATH_REMOVE_FROM_CART; ?>">
                                     <input type="hidden" name="book_id" value="<?php echo $book_id; ?>">
                                     <button type="submit">Remove</button>
                                 </form>

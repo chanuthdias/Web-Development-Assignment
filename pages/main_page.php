@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once '../includes/config.php';
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: login.php");
@@ -28,21 +29,21 @@ $result = mysqli_query($conn, $sql);
 </head>
 <body>
     <!-- Top Bar -->
-    <?php include 'top-bar-withSearch.php'; ?>
+    <?php include FILEPATH_SEARCH_PAGE_TOP_BAR; ?>
 
     <!-- Include the navigation bar -->
-    <?php include 'navigation.php'; ?>
+    <?php include FILEPATH_NAVIGATION; ?>
 
     <!-- Image Slider -->
     <div class="slideshow-container">
         <div class="mySlides fade">
-            <img src="../assets/images/img1.jpg" style="width:100%">
+            <img src="<?php echo FILEPATH_IMG1; ?>" style="width:100%">
         </div>
         <div class="mySlides fade">
-            <img src="../assets/images/img2.jpg" style="width:100%">
+            <img src="<?php echo FILEPATH_IMG2; ?>" style="width:100%">
         </div>
         <div class="mySlides fade">
-            <img src="../assets/images/img3.jpg" style="width:100%">
+            <img src="<?php echo FILEPATH_IMG3; ?>" style="width:100%">
         </div>
     </div>    
     <br>
@@ -65,13 +66,13 @@ $result = mysqli_query($conn, $sql);
                     <button title="Add to Wishlist">
                         <span class="material-symbols-outlined">favorite</span>
                     </button>
-                    <form method="POST" action="cart.php">
+                    <form method="POST" action="<?php echo FILEPATH_CART; ?>">
                         <input type="hidden" name="book_id" value="<?php echo $row['id']; ?>">
                             <button type="submit" title="Add to Cart">
                                 <span class="material-symbols-outlined">shopping_cart</span>
                             </button>
                     </form>
-                    <button title="View Details" onclick="location.href='view.php?id=<?php echo $row['id']; ?>'">
+                    <button title="View Details" onclick="location.href='<?php echo FILEPATH_MAIN_PAGE_VIEW . '?id=' . $row['id']; ?>'">
                         <span class="material-symbols-outlined">visibility</span>
                     </button>
                 </div>
@@ -79,11 +80,12 @@ $result = mysqli_query($conn, $sql);
         <?php endwhile; ?>
     </div>
 
-    <script src="../assets/js/function.js"></script>
+    <script src="<?php echo FILEPATH_JS_FUNCTION; ?>"></script>
 </body>
 </html>
 
-<?php include 'footer.php'; ?>
+<!-- Footer -->
+<?php include FILEPATH_FOOTER; ?>
 
 <?php
 mysqli_close($conn);

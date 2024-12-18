@@ -17,13 +17,13 @@
             <a href="<?php echo FILEPATH_LIKE_PAGE; ?>" style="text-decoration: none; color: inherit;">
             <span class="material-symbols-outlined">favorite</span>
             </a>
-            <span>0</span>
+            <!-- <span>0</span> -->
         </div>
         <div title="Cart" class="Cart">
             <a href="<?php echo FILEPATH_CART; ?>" style="text-decoration: none; color: inherit;">
                 <span class="material-symbols-outlined">shopping_cart</span>
             </a>
-            <span>0</span>
+            <!-- <span>0</span> -->
         </div>
         <div title="User" class="User">
             <a href="<?php echo FILEPATH_USER_INFO; ?>" style="text-decoration: none; color: inherit;">

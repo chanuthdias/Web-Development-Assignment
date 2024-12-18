@@ -33,6 +33,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $description = $_POST['description'];
     $bookCover = $book['book_cover']; // Initialize with current value
 
+    // Check if any field has changed
+    $hasChanges = (
+        $title !== $book['title'] ||
+        $author !== $book['author'] ||
+        $isbn !== $book['ISBN'] ||
+        $publicationYear !== $book['publication_year'] ||
+        $publisher !== $book['publisher'] ||
+        $category !== $book['category'] ||
+        $numberOfCopies !== $book['number_of_copies'] ||
+        $price !== $book['price'] ||
+        $language !== $book['language'] ||
+        $pages !== $book['pages'] ||
+        $description !== $book['description'] ||
+        (isset($_FILES['book_cover']) && $_FILES['book_cover']['error'] == UPLOAD_ERR_OK)
+    );
+
+    if (!$hasChanges) {
+        echo "<script>
+            alert('No changes were made.');
+            window.location.href = '" . FILEPATH_EDIT_BOOK . "?id=$bookId';
+        </script>";
+        exit();
+    }
+
     // Handle image upload
     if (isset($_FILES['book_cover']) && $_FILES['book_cover']['error'] == UPLOAD_ERR_OK) {
         $uploadDir = '../uploads/'; // Directory for uploaded files
@@ -90,7 +114,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <span class="material-symbols-outlined">arrow_back</span>
     </button>
 
-    <h2>Edit Book Details</h2>
+
+    <h1>Edit Book Details</h1>
     <form method="POST" class="edit-form" enctype="multipart/form-data">
         <label for="title">Title:</label>
         <input type="text" id="title" name="title" value="<?php echo htmlspecialchars($book['title']); ?>" required><br>

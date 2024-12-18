@@ -36,6 +36,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['book_id'])) {
     }
 }
 
+// Calculate the total price of items in the cart
+$total = 0;
+foreach ($_SESSION['cart'] as $book) {
+    $total += $book['price'] * $book['quantity'];
+}
+
 // Display the cart
 ?>
 <!DOCTYPE html>
@@ -90,6 +96,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['book_id'])) {
                     <?php endforeach; ?>
                 </tbody>
             </table>
+            
+            <div class="cart-summary">
+                <h3>Total: LKR <?php echo number_format($total, 2); ?></h3>
+                <button type="submit" class="purchase-button">Purchase</button>
+            </div>
+
         <?php else: ?>
             <p>Your cart is empty.</p>
         <?php endif; ?>

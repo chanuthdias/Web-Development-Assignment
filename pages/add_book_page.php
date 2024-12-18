@@ -63,60 +63,60 @@
 
     <div class="addabook-container">
     <h1>ADD A BOOK </h1>
-    <form action="" method="POST" enctype="multipart/form-data"> <!-- Updated for file upload -->
-        <div class="form-group">
-            <label for="book_cover">Book Cover</label>
-            <input type="file" id="book_cover" name="book_cover" required> <!-- Correct input type -->
-        </div>
-        <div class="form-group">
-            <label for="title">Title</label>
-            <input type="text" id="title" name="title" placeholder="The name of the book" required>
-        </div>
-        <div class="form-group">
-            <label for="author">Author</label>
-            <input type="text" id="author" name="author" placeholder="The author(s) of the book" required> <!-- Correct input type -->
-        </div>
-        <div class="form-group">
-            <label for="ISBN">ISBN No.</label>
-            <input type="text" id="ISBN" name="ISBN" placeholder="A unique identifier for the book" required>
-        </div>
-        <div class="form-group">
-            <label for="publication_year">Publication Year</label>
-            <input type="number" id="publication_year" name="publication_year" placeholder="The year the book was published" required min="1000" max="9999">
-        </div>
-        <div class="form-group">
-            <label for="publisher">Publisher</label>
-            <input type="text" id="publisher" name="publisher" placeholder="The publishing company" required>
-        </div>
-        <div class="form-group">
-            <label for="category">Category</label>
-            <input type="text" id="category" name="category" placeholder="The book's category" required>
-        </div>
-        <div class="form-group">
-            <label for="number_of_copies">Number of Copies</label>
-            <input type="number" id="number_of_copies" name="number_of_copies" placeholder="The quantity of the book being added" required min="1">
-        </div>
-        <div class="form-group">
-            <label for="price">Price</label>
-            <input type="number" id="price" name="price" placeholder="The cost of the book" required step="0.01" min="0">
-        </div>
-        <div class="form-group">
-            <label for="language">Language</label>
-            <input type="text" id="language" name="language" placeholder="The language in which the book is written" required>
-        </div>
-        <div class="form-group">
-            <label for="pages">Pages</label>
-            <input type="number" id="pages" name="pages" placeholder="The total number of pages in the book" required min="1">
-        </div>
-        <div class="form-group">
-            <label for="description">Description</label>
-            <textarea id="description" name="description" placeholder="A brief description or synopsis of the book" required></textarea> <!-- Changed to textarea -->
-        </div>
-        <br><br>
-        <button type="submit" class="submit-btn">ADD</button>
-        <br><br>
-    </form>
-</div>
+        <form action="" method="POST" enctype="multipart/form-data"> <!-- Updated for file upload -->
+            <div class="form-group">
+                <label for="book_cover">Book Cover</label>
+                <input type="file" id="book_cover" name="book_cover" required> <!-- Correct input type -->
+            </div>
+            <div class="form-group">
+                <label for="title">Title</label>
+                <input type="text" id="title" name="title" placeholder="The name of the book" required>
+            </div>
+            <div class="form-group">
+                <label for="author">Author</label>
+                <input type="text" id="author" name="author" placeholder="The author(s) of the book" required> <!-- Correct input type -->
+            </div>
+            <div class="form-group">
+                <label for="ISBN">ISBN No.</label>
+                <input type="text" id="ISBN" name="ISBN" placeholder="A unique identifier for the book" required>
+            </div>
+            <div class="form-group">
+                <label for="publication_year">Publication Year</label>
+                <input type="number" id="publication_year" name="publication_year" placeholder="The year the book was published" required min="1000" max="9999">
+            </div>
+            <div class="form-group">
+                <label for="publisher">Publisher</label>
+                <input type="text" id="publisher" name="publisher" placeholder="The publishing company" required>
+            </div>
+            <div class="form-group">
+                <label for="category">Category</label>
+                <input type="text" id="category" name="category" placeholder="The book's category" required>
+            </div>
+            <div class="form-group">
+                <label for="number_of_copies">Number of Copies</label>
+                <input type="number" id="number_of_copies" name="number_of_copies" placeholder="The quantity of the book being added" required min="1">
+            </div>
+            <div class="form-group">
+                <label for="price">Price</label>
+                <input type="number" id="price" name="price" placeholder="The cost of the book" required step="0.01" min="0">
+            </div>
+            <div class="form-group">
+                <label for="language">Language</label>
+                <input type="text" id="language" name="language" placeholder="The language in which the book is written" required>
+            </div>
+            <div class="form-group">
+                <label for="pages">Pages</label>
+                <input type="number" id="pages" name="pages" placeholder="The total number of pages in the book" required min="1">
+            </div>
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" placeholder="A brief description or synopsis of the book" required></textarea> <!-- Changed to textarea -->
+            </div>
+            <br><br>
+            <button type="submit" class="submit-btn">ADD</button>
+            <br><br>
+        </form>
+    </div>
 </body>
 </html>
 

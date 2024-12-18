@@ -49,10 +49,6 @@ body {
     transition: color 0.3s ease;
 }
 
-/* .footer-links a:hover {
-    color: #00aaff;
-} */
-
 .footer-links a[href*="twitter"]:hover {
     color: #1DA1F2;
 }

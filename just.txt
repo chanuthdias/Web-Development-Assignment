@@ -1,0 +1,244 @@
+/* General Styles */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Top Bar Styling */
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    background-color: #007BFF;
+    color: white;
+}
+
+.top-bar .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.top-bar .logo img {
+    height: 40px;
+}
+
+.top-bar .search-bar {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border-radius: 5px;
+    padding: 5px;
+    width: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.top-bar .search-bar input {
+    border: none;
+    outline: none;
+    padding: 5px;
+    flex-grow: 1;
+    font-size: 16px;
+}
+
+.top-bar .search-bar button {
+    background-color: black;
+    border: none;
+    padding: 8px 15px;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.top-bar .search-bar button:hover {
+    background-color: #0095d9;
+}
+
+.top-bar .icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.top-bar .icons div {
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Slider Styles */
+.slideshow-container {
+    position: relative;
+    margin: auto;
+}
+
+.mySlides {
+    display: none;
+}
+
+.dot {
+    height: 15px;
+    width: 15px;
+    margin: 0 2px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    transition: background-color 0.6s ease;
+}
+
+.dot.active {
+    background-color: #007BFF;
+}
+
+.slider {
+    display: flex;
+    transition: transform 1.5s ease-in-out;
+}
+
+@keyframes slide-in {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+/* Navigation Bar Styles */
+.topnav {
+    overflow: hidden;
+    background-color: black;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.topnav a {
+    flex: 1;
+    text-align: center;
+    padding: 14px 16px;
+    color: white;
+    text-decoration: none;
+    font-size: 17px;
+}
+
+.topnav a:hover {
+    background-color: #007BFF;
+    color: black;
+    text-decoration: underline;
+}
+
+@media screen and (max-width: 600px) {
+    .topnav a:not(:first-child) {
+        display: none;
+    }
+
+    .topnav a.icon {
+        display: block;
+    }
+
+    .topnav.responsive {
+        flex-direction: column;
+    }
+
+    .topnav.responsive a {
+        display: block;
+        text-align: left;
+    }
+}
+
+/* Book Styles */
+.books-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    padding: 20px;
+    gap: 20px;
+}
+
+.book-card {
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    width: 250px;
+    text-align: center;
+    overflow: hidden;
+    transition: transform 0.2s;
+}
+
+.book-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-bottom: 1px solid #ddd;
+}
+
+.book-card h3 {
+    margin: 10px 0;
+    font-size: 18px;
+    color: #333;
+}
+
+.price {
+    font-size: 16px;
+    font-weight: bold;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.book-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px;
+}
+
+.book-actions button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.book-actions button:hover {
+    background-color: #0056b3;
+}
+
+
+
+
+<form method="POST" action="<?php echo FILEPATH_PURCHASE; ?>">
+    <button type="submit" class="purchase-button">Purchase</button>
+</form>
+
+
+<?php
+$isAdmin = isset($_SESSION['role']) && $_SESSION['role'] === 'admin'; // Check if logged-in user is an admin
+?>
+
+<!-- Navigation -->
+<div class="topnav" id="myTopnav">
+    <a href="<?php echo FILEPATH_MAIN_PAGE; ?>">Home</a>
+    <?php if ($isAdmin): ?>
+        <a href="<?php echo FILEPATH_ADD_BOOK; ?>">Add a Book</a>
+        <a href="<?php echo FILEPATH_EDIT_PAGE; ?>">Edit</a>
+    <?php endif; ?>
+    <a href="<?php echo FILEPATH_CONTACT_PAGE; ?>">Contact</a>
+    <a href="<?php echo FILEPATH_ABOUT_PAGE; ?>">About</a>
+</div>
+
+
+

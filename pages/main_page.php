@@ -30,7 +30,7 @@ $result = mysqli_query($conn, $sql);
 <body>
     <!-- Top Bar -->
     <?php include FILEPATH_SEARCH_PAGE_TOP_BAR; ?>
-
+    
     <!-- Include the navigation bar -->
     <?php include FILEPATH_NAVIGATION; ?>
 
@@ -63,7 +63,7 @@ $result = mysqli_query($conn, $sql);
                     <span>LKR <?php echo number_format($row['price'], 2); ?></span>
                 </div>
                 <div class="book-actions">
-                    <button title="Add to Wishlist">
+                    <button title="Add to Wishlist" class="favorite-button" onclick="toggleFavoriteColor(this)">
                         <span class="material-symbols-outlined">favorite</span>
                     </button>
                     <form method="POST" action="<?php echo FILEPATH_CART; ?>">
